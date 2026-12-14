@@ -1,0 +1,3 @@
+com.dynamic.sharding.starter.adapter.ShardingSphereBridgeAutoConfiguration
+com.dynamic.sharding.starter.adapter.RedisLockAutoConfiguration
+com.dynamic.sharding.starter.autoconfigure.DynamicShardingAutoConfiguration

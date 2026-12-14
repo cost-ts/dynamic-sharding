@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+        "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+        "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!--
+  Alibaba Java Coding Guidelines (Java 17 Compatible) Checkstyle Ruleset.
+  Violations fail the Maven build (`mvn checkstyle:check`) and block GitHub PR merges.
+-->
+<module name="Checker">
+    <property name="charset" value="UTF-8"/>
+    <property name="severity" value="error"/>
+    <property name="fileExtensions" value="java"/>
+
+    <!-- 禁止使用 Tab 缩进（统一 4 空格） -->
+    <module name="FileTabCharacter">
+        <property name="eachLine" value="true"/>
+    </module>
+
+    <!-- 单行长度上限 150 字符（阿里手册建议 120，结合 Java 17 适当放宽至 150） -->
+    <module name="LineLength">
+        <property name="max" value="150"/>
+        <property name="ignorePattern" value="^package.*|^import.*|a href|href|http://|https://|ftp://"/>
+    </module>
+
+    <module name="TreeWalker">
+        <!-- ======================== 1. 命名规范（阿里强制） ======================== -->
+        <module name="PackageName">
+            <property name="format" value="^[a-z]+(\.[a-z][a-z0-9]*)*$"/>
+        </module>
+        <module name="TypeName"/>
+        <module name="MethodName"/>
+        <module name="ConstantName">
+            <property name="format" value="^log(ger)?$|^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"/>
+        </module>
+        <module name="LocalVariableName"/>
+        <module name="MemberName"/>
+        <module name="ParameterName"/>
+        <module name="StaticVariableName"/>
+        <module name="OuterTypeFilename"/>
+
+        <!-- ======================== 2. Import 规范（阿里强制） ======================== -->
+        <module name="AvoidStarImport">
+            <property name="allowStaticMemberImports" value="true"/>
+        </module>
+        <module name="RedundantImport"/>
+        <module name="UnusedImports"/>
+
+        <!-- ======================== 3. 编码规约（阿里强制） ======================== -->
+        <!-- if / else / for / while / do 必须使用大括号 -->
+        <module name="NeedBraces"/>
+        <!-- long 类型字面量必须使用大写 L -->
+        <module name="UpperEll"/>
+        <!-- 数组定义使用 Java 风格 String[] args -->
+        <module name="ArrayTypeStyle"/>
+        <!-- switch 必须包含 default 分支 -->
+        <module name="MissingSwitchDefault"/>
+        <!-- 禁止意外的 switch fall-through -->
+        <module name="FallThrough"/>
+        <!-- 重写 equals 必须同时重写 hashCode -->
+        <module name="EqualsHashCode"/>
+        <!-- 禁止使用 == 比较字符串字面量 -->
+        <module name="StringLiteralEquality"/>
+        <!-- 每行仅允许一条语句 -->
+        <module name="OneStatementPerLine"/>
+        <!-- 禁止空语句 ; -->
+        <module name="EmptyStatement"/>
+        <!-- 禁止完全空白的代码块（允许带注释说明的空块） -->
+        <module name="EmptyBlock">
+            <property name="option" value="TEXT"/>
+        </module>
+        <!-- 修饰符顺序符合 JLS 规范（public/protected/private abstract static final...） -->
+        <module name="ModifierOrder"/>
+        <module name="RedundantModifier"/>
+        <!-- 避免冗余的布尔表达式 -->
+        <module name="SimplifyBooleanExpression"/>
+        <module name="SimplifyBooleanReturn"/>
+
+        <!-- ======================== 4. 代码格式（阿里推荐/强制） ======================== -->
+        <module name="LeftCurly"/>
+        <module name="RightCurly"/>
+        <module name="WhitespaceAfter"/>
+        <module name="WhitespaceAround">
+            <property name="allowEmptyConstructors" value="true"/>
+            <property name="allowEmptyMethods" value="true"/>
+            <property name="allowEmptyTypes" value="true"/>
+            <property name="allowEmptyLambdas" value="true"/>
+        </module>
+        <module name="NoWhitespaceBefore"/>
+        <module name="GenericWhitespace"/>
+    </module>
+</module>
